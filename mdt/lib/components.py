@@ -1,9 +1,10 @@
 from collections import defaultdict
 from contextlib import contextmanager
-from importlib.machinery import SourceFileLoader
+from importlib import util as imp_util
 import inspect
 import logging
 import os
+import sys
 import mdt
 import mot
 from mdt.configuration import get_config_dir
@@ -378,7 +379,10 @@ def _load_home_folder():
                     module_name = os.path.splitext(full_path[len(os.path.join(get_config_dir(), 'components')):])[0]
 
                     try:
-                        SourceFileLoader(module_name, full_path).load_module()
+                        spec = imp_util.spec_from_file_location(module_name, full_path)
+                        module = imp_util.module_from_spec(spec)
+                        sys.modules[module_name] = module
+                        spec.loader.exec_module(module)
                     except Exception as e:
                         logger = logging.getLogger(__name__)
                         logger.warning('Could not load the file "{}", exception: "{}".'.format(full_path, str(e)))
