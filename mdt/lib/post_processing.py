@@ -133,7 +133,7 @@ class DTIMeasures:
 
     @staticmethod
     def _get_fractional_anisotropy_gradient(d, dperp0, dperp1):
-        """Get the gradient of the Fractional Anisotropy function.
+        R"""Get the gradient of the Fractional Anisotropy function.
 
         This returns the gradient of the Fractional Anisotropy (FA) function, evaluated at the given diffusivities.
         This is required for error propagating the uncertainties of the diffusivities into FA. The gradient is given
